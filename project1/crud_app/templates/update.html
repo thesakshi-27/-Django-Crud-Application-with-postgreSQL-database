@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1> Enter Student Information</h1>
+
+    <div class="menu show position-static" style="--bs-menu-min-width: 300px;">
+        <form class="d-flex flex-column gap-3 p-3" method="post" action="/update/{{emp_update_data.id}}/">
+            {% csrf_token %}
+            <div>
+                <label for="exampleMenuFormEmail1" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="exampleMenuFormEmail1" value="{{emp_update_data.email}}"
+                    placeholder="email@example.com" name="emp_email">
+            </div>
+            <div>
+                <label for="exampleMenuFormPassword1" class="form-label">Name</label>
+                <input class="form-control" id="exampleMenuFormPassword1" value="{{emp_update_data.password}}"
+                    placeholder="Enter Name" name="emp_pass">
+            </div>
+
+            <div class="vstack gap-2">
+                <button type="submit" class="btn-solid theme-primary">Update</button>
+
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
